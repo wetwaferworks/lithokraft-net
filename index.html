@@ -1,0 +1,28 @@
+<!doctype html><meta charset="utf-8"><title>LithoKraft — web build</title>
+<style>
+  html,body{margin:0;background:#0b0b0f;color:#ddd;font-family:system-ui,sans-serif}
+  main{max-width:1020px;margin:0 auto;padding:24px 16px 40px}
+  h1{font-size:22px;margin:0 0 4px}
+  p.sub{color:#999;margin:0 0 16px;font-size:14px}
+  iframe{width:960px;height:540px;border:1px solid #333;background:#000;max-width:100%}
+  .links{margin:14px 0;font-size:14px}
+  a{color:#7ab8ff}
+  p.note{color:#888;font-size:13px;line-height:1.5}
+</style>
+<main>
+  <h1>LithoKraft</h1>
+  <p class="sub">The LithoLattice engine + LithoKraft game, compiled to WebAssembly
+  (stock clang + the in-house LithoRoot runtime; no Emscripten). Engine rolling
+  counter 0.0.0.0.0.0.1.22 &middot; game Alpha 0.0.3.13</p>
+  <iframe src="lkboot/tests/kraft.html?store=memory" allow="cross-origin-isolated" title="LithoKraft"></iframe>
+  <div class="links">
+    Play: <a href="lkboot/tests/kraft.html">threaded (needs cross-origin isolation)</a> &middot;
+    <a href="lkboot/tests/kraft_single.html">single-thread fallback (works on plain static hosting)</a>
+  </div>
+  <p class="note">The threaded page needs SharedArrayBuffer, so it must be served with
+  Cross-Origin-Opener-Policy: same-origin and Cross-Origin-Embedder-Policy: require-corp
+  headers (or embedded from a page that is itself cross-origin isolated). The
+  single-thread page runs anywhere, including GitHub Pages and a Squarespace embed
+  of the fallback page. Click the game, then Enter starts play; WASD/Space play,
+  Esc releases the mouse.</p>
+</main>
