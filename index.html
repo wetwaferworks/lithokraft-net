@@ -15,13 +15,15 @@
   <p class="sub">The LithoLattice engine + LithoKraft game, compiled to WebAssembly
   (stock clang + the in-house LithoRoot runtime; no Emscripten). Engine rolling
   counter 0.0.0.0.0.0.1.22 &middot; game Alpha 0.0.3.13</p>
-  <iframe src="lkboot/tests/kraft.html?store=memory" allow="cross-origin-isolated" title="LithoKraft"></iframe>
+  <iframe src="lkboot/tests/kraft_single.html" title="LithoKraft"></iframe>
   <p id="lk-mode">Mode: checking isolation...</p>
   <div class="links">
     Play: <a href="lkboot/tests/kraft.html">threaded (needs cross-origin isolation)</a> &middot;
     <a href="lkboot/tests/kraft_single.html">single-thread fallback (works on plain static hosting)</a>
   </div>
-  <p class="note">The threaded build needs SharedArrayBuffer, which browsers only unlock on
+  <p class="note">Until the site's HTTPS certificate lands, the frame above runs the
+  single-thread build, which works on plain HTTP today. The threaded build needs
+  SharedArrayBuffer, which browsers only unlock on
   cross-origin isolated pages. This site is plain static hosting and cannot send the
   isolation headers itself, so it ships an in-house service-worker shim (lkcoi-sw.js,
   registered by lkisolate.js) that re-serves the site's own responses with
