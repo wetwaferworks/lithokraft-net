@@ -3,8 +3,10 @@
      memory and boots LithoKraft-single.wasm (lkboot mode=single). Serve WITHOUT
      COOP/COEP to exercise GitHub Pages' missing-header case. Persistent saves
      go through lk_store + OPFS (PersistentMemory) on the same worker. -->
-<style>html,body{margin:0;background:#000}canvas{width:960px;height:540px;display:block}</style>
+<style>html,body{margin:0;background:#000}canvas{width:960px;height:540px;display:block}#lk-mode{color:#a8d08d;font:12px system-ui,sans-serif;padding:6px 2px}</style>
 <div id="wrap" style="position:relative;width:960px;height:540px"><canvas id="canvas" width="960" height="540"></canvas></div>
+<div id="lk-mode">Mode: checking isolation...</div>
+<script src="../../lkisolate.js"></script>
 <script src="../touch.js"></script>
 <script type="module">
 import { lkPageAttach } from '../lkpage.mjs';

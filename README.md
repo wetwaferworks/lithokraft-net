@@ -9,39 +9,59 @@ hand-written JavaScript modules, ours.
 Build identity carried by the shipped binary:
 
 - Engine rolling counter: **0.0.0.0.0.0.1.22**
-- Game: **Alpha 0.0.3.13** (build 3 of the repo's decimal game counter)
+- Game: **Alpha 0.0.3.13** (build 2 of the repo's decimal game counter, as
+  stamped in the shipped binary)
 
 ## Layout
 
 - `index.html` — thin landing shell; embeds the threaded game page and links
-  the single-thread fallback.
+  the single-thread fallback. Carries the isolation shim registration and a
+  visible mode line (`#lk-mode`) that states which mode the page is in.
+- `lkcoi-sw.js` + `lkisolate.js` — the in-house cross-origin isolation shim
+  (see Serving). `lkisolate.js` registers the worker, reloads the page once,
+  and reports the verdict on `window.__lkIsolation` and in `#lk-mode`.
 - `lkboot/` — the lkboot host modules (`lkboot.mjs`, `lkgl.mjs`, `lkhost.mjs`,
   `lkpack.mjs`, `lkpage.mjs`, `lkstore.mjs`, `lkthread.mjs`, `touch.js`),
   copied verbatim from the source tree's `wasm/lkboot/`.
 - `lkboot/tests/kraft.html` — the threaded game page (engine in a worker,
   WebGL2 through a transferred OffscreenCanvas). Expects `LithoKraft.wasm` and
-  `LithoKraft.lkp2` beside it.
+  `LithoKraft.lkp2` beside it. Its published copy carries the shim
+  registration and the mode line.
 - `lkboot/tests/kraft_single.html` — the single-thread fallback page
   (`LithoKraft-single.wasm`, unshared memory, no SharedArrayBuffer needed).
+  Its published copy carries the shim registration and the mode line too.
 - `lkboot/tests/LithoKraft.wasm`, `LithoKraft-single.wasm` — the game modules
   (DWARF/producers sections stripped for the web; code and import surface
   unchanged).
 - `lkboot/tests/LithoKraft.lkp2` — the asset pack (LKP2, built by the source
-  tree's `wasm/lkpack.py`): engine + game assets, models, scripts.
+  tree's `wasm/lkpack.py`): engine + game assets, models, scripts. Bit-for-bit
+  identical to the 2026-12-15 pack (the cleanup changed code, not assets).
 
 ## Serving
 
-The threaded page requires cross-origin isolation (SharedArrayBuffer):
-serve with
+The threaded page requires cross-origin isolation (SharedArrayBuffer). The
+canonical serving headers are:
 
 ```
 Cross-Origin-Opener-Policy: same-origin
 Cross-Origin-Embedder-Policy: require-corp
 ```
 
-The source tree's `wasm/serve.py` does this for local testing. On GitHub
-Pages (which cannot set those headers), the single-thread page is the
-working entry point.
+The source tree's `wasm/serve.py` sends them for local testing. GitHub Pages
+cannot set them, so this site ships the isolation shim instead:
+`lkcoi-sw.js` is a service worker that re-serves every same-origin response
+with `Cross-Origin-Opener-Policy: same-origin`,
+`Cross-Origin-Embedder-Policy: require-corp`, and
+`Cross-Origin-Resource-Policy: same-origin` attached. `require-corp` is the
+pairing the engine's own lkboot README prescribes, and this site loads no
+cross-origin subresources, so the strict variant costs nothing; the relaxed
+`credentialless` variant was deliberately not used. On a first visit the page
+reloads once after the worker installs; after that,
+`window.crossOriginIsolated` is true and the threaded build unlocks, in
+browsers that support service workers and SharedArrayBuffer. Where the shim
+cannot run, the pages say so plainly and the single-thread build is the one
+that runs. The shim never caches and never rewrites bodies; redirects and
+opaque responses pass through untouched.
 
 ## Squarespace
 
@@ -61,8 +81,9 @@ page on its own host for the full multithreaded build.
 
 ## Provenance
 
-Built 2026-12-15 from `wetwaferworks/LithoKraft` at
-`bad39572ca97a9b7a244e362982066b963f4e04f` with the tree's own
-`cmake/lk-wasm32-toolchain.cmake` route (`LK_WEB` CMake build, LLVM 20.1.8).
-Source-side changes made for this build live in the build crew's scratch
-tree and are staged for review; nothing was pushed back to the source repo.
+Rebuilt 2026-12-16 from `wetwaferworks/LithoKraft` at
+`e8a02742f765e04f3c1e74a14a7ac10a97f6d797` (the landed cleanup main) with the
+tree's own `cmake/lk-wasm32-toolchain.cmake` route (stock clang, LLVM 20.1.8,
+LithoRoot sysroot; `wasm/publish_pack.py` for the stripped modules and the
+LKP2 pack). First published 2026-12-15 from `bad3957`. Nothing was pushed back
+to the source repo by this publish.

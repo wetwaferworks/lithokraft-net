@@ -8,6 +8,7 @@
   .links{margin:14px 0;font-size:14px}
   a{color:#7ab8ff}
   p.note{color:#888;font-size:13px;line-height:1.5}
+  p#lk-mode{color:#a8d08d;font-size:13px;margin:10px 0 0}
 </style>
 <main>
   <h1>LithoKraft</h1>
@@ -15,14 +16,19 @@
   (stock clang + the in-house LithoRoot runtime; no Emscripten). Engine rolling
   counter 0.0.0.0.0.0.1.22 &middot; game Alpha 0.0.3.13</p>
   <iframe src="lkboot/tests/kraft.html?store=memory" allow="cross-origin-isolated" title="LithoKraft"></iframe>
+  <p id="lk-mode">Mode: checking isolation...</p>
   <div class="links">
     Play: <a href="lkboot/tests/kraft.html">threaded (needs cross-origin isolation)</a> &middot;
     <a href="lkboot/tests/kraft_single.html">single-thread fallback (works on plain static hosting)</a>
   </div>
-  <p class="note">The threaded page needs SharedArrayBuffer, so it must be served with
-  Cross-Origin-Opener-Policy: same-origin and Cross-Origin-Embedder-Policy: require-corp
-  headers (or embedded from a page that is itself cross-origin isolated). The
-  single-thread page runs anywhere, including GitHub Pages and a Squarespace embed
-  of the fallback page. Click the game, then Enter starts play; WASD/Space play,
-  Esc releases the mouse.</p>
+  <p class="note">The threaded build needs SharedArrayBuffer, which browsers only unlock on
+  cross-origin isolated pages. This site is plain static hosting and cannot send the
+  isolation headers itself, so it ships an in-house service-worker shim (lkcoi-sw.js,
+  registered by lkisolate.js) that re-serves the site's own responses with
+  Cross-Origin-Opener-Policy: same-origin and Cross-Origin-Embedder-Policy: require-corp.
+  On a first visit the page reloads once after the shim installs; after that the threaded
+  build unlocks in browsers that support service workers and SharedArrayBuffer. Where the
+  shim cannot run, the page says so and the single-thread build is the one to use. Click the
+  game, then Enter starts play; WASD/Space play, Esc releases the mouse.</p>
 </main>
+<script src="lkisolate.js"></script>
