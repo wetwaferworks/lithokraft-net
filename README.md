@@ -9,8 +9,12 @@ hand-written JavaScript modules, ours.
 Build identity carried by the shipped binary:
 
 - Engine rolling counter: **0.0.0.0.0.0.1.22**
-- Game: **Alpha 0.0.3.13** (build 2 of the repo's decimal game counter, as
+- Game: **Alpha 0.0.3.13** (build 6 of the repo's decimal game counter, as
   stamped in the shipped binary)
+
+This is the demo build (`-DLITHOKRAFT_DEMO_WORLDS=ON`): AC Flat is the
+default world the game boots into, and the only world the world picker
+lists; saving other worlds still works as before.
 
 ## Layout
 
@@ -81,9 +85,12 @@ page on its own host for the full multithreaded build.
 
 ## Provenance
 
-Rebuilt 2026-12-16 from `wetwaferworks/LithoKraft` at
-`e8a02742f765e04f3c1e74a14a7ac10a97f6d797` (the landed cleanup main) with the
-tree's own `cmake/lk-wasm32-toolchain.cmake` route (stock clang, LLVM 20.1.8,
-LithoRoot sysroot; `wasm/publish_pack.py` for the stripped modules and the
-LKP2 pack). First published 2026-12-15 from `bad3957`. Nothing was pushed back
-to the source repo by this publish.
+Rebuilt 2026-12-17 from `wetwaferworks/LithoKraft` at
+`10b858f0843bac81f4b93b6b25c37fae62436fe0` (the R2 demo landing on main)
+with the tree's own `cmake/lk-wasm32-toolchain.cmake` route (stock clang,
+LLVM 20.1.8, LithoRoot sysroot; `wasm/publish_pack.py` for the stripped
+modules and the LKP2 pack), configured with `-DLITHOKRAFT_DEMO_WORLDS=ON`.
+The asset pack is bit-for-bit identical to the previous publish (the demo
+change is code-only). Earlier: rebuilt 2026-12-16 from `e8a0274` (the
+landed cleanup main); first published 2026-12-15 from `bad3957`. Nothing
+was pushed back to the source repo by this publish.
