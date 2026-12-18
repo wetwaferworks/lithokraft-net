@@ -15,7 +15,7 @@
   <p class="sub">The LithoLattice engine + LithoKraft game, compiled to WebAssembly
   (stock clang + the in-house LithoRoot runtime; no Emscripten). Engine rolling
   counter 0.0.0.0.0.0.1.22 &middot; game Alpha 0.0.3.13 build 6</p>
-  <iframe src="lkboot/tests/kraft_single.html" title="LithoKraft" allow="pointer-lock; fullscreen" scrolling="no"></iframe>
+  <iframe id="game-frame" tabindex="0" src="lkboot/tests/kraft_single.html" title="LithoKraft" allow="pointer-lock; fullscreen" scrolling="no"></iframe>
   <p id="lk-mode">Mode: checking isolation...</p>
   <div class="links">
     Play: <a href="lkboot/tests/kraft.html">threaded (needs cross-origin isolation)</a> &middot;
@@ -32,5 +32,11 @@
   build unlocks in browsers that support service workers and SharedArrayBuffer. Where the
   shim cannot run, the page says so and the single-thread build is the one to use. Click the
   game, then Enter starts play; WASD/Space play, Esc releases the mouse.</p>
+<script>
+function focusGameFrame(){var f=document.getElementById('game-frame'); if(!f) return; try{f.focus(); if(f.contentWindow){f.contentWindow.focus(); var d=f.contentWindow.document; var c=d && d.getElementById('canvas'); if(c && c.focus) c.focus();}}catch(e){}}
+document.addEventListener('pointerdown', function(e){var f=document.getElementById('game-frame'); if(f && e.target!==f){ /* clicks on the frame itself are handled by the frame */ }});
+var gf=document.getElementById('game-frame');
+if(gf){gf.addEventListener('load', function(){setTimeout(focusGameFrame, 250);}); gf.addEventListener('pointerdown', function(){setTimeout(focusGameFrame, 0);}); gf.addEventListener('click', function(){setTimeout(focusGameFrame, 0);});}
+</script>
 </main>
 <script src="lkisolate.js"></script>
