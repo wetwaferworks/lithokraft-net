@@ -9,6 +9,10 @@
   a{color:#7ab8ff}
   p.note{color:#888;font-size:13px;line-height:1.5}
   p#lk-mode{color:#a8d08d;font-size:13px;margin:10px 0 0}
+#controls{max-width:720px;margin:24px auto;text-align:left}
+#controls table{border-collapse:collapse;width:100%}
+#controls td{border-bottom:1px solid #333;padding:5px 8px}
+#controls td:first-child{color:#a8d08d;white-space:nowrap;width:130px}
 </style>
 <main>
   <h1>LithoKraft</h1>
@@ -38,5 +42,22 @@ document.addEventListener('pointerdown', function(e){var f=document.getElementBy
 var gf=document.getElementById('game-frame');
 if(gf){gf.addEventListener('load', function(){setTimeout(focusGameFrame, 250);}); gf.addEventListener('pointerdown', function(){setTimeout(focusGameFrame, 0);}); gf.addEventListener('click', function(){setTimeout(focusGameFrame, 0);});}
 </script>
+
+<section id="controls">
+<h2>Controls</h2>
+<table>
+<tr><td>Mouse</td><td>Look (click the game to grab)</td></tr>
+<tr><td>W A S D</td><td>Move</td></tr>
+<tr><td>Space</td><td>Jump (double-tap: flight)</td></tr>
+<tr><td>Shift</td><td>Sneak / down when flying</td></tr>
+<tr><td>Left click</td><td>Break</td></tr>
+<tr><td>Right click</td><td>Place / use</td></tr>
+<tr><td>Mouse wheel</td><td>Hotbar next / previous</td></tr>
+<tr><td>1 - 0</td><td>Hotbar slots</td></tr>
+<tr><td>E</td><td>Inventory</td></tr>
+<tr><td>Q</td><td>Drop item (Shift: whole stack)</td></tr>
+<tr><td>Esc</td><td>Pause / release</td></tr>
+</table>
+</section>
 </main>
 <script src="lkisolate.js"></script>
